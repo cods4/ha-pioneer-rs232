@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import CONF_DEVICE, Platform
+from homeassistant.const import CONF_DEVICE, CONF_MODEL, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
 
-from .const import LOGGER, PioneerConfigEntry
-from .pioneer_avr import PioneerReceiver, ReceiverState
+from .const import DOMAIN, LOGGER, PioneerConfigEntry
+from .pioneer_avr import MODELS, PioneerReceiver, ReceiverState
 
 PLATFORMS = [
     Platform.MEDIA_PLAYER,
@@ -22,7 +22,8 @@ PLATFORMS = [
 async def async_setup_entry(hass: HomeAssistant, entry: PioneerConfigEntry) -> bool:
     """Set up Pioneer RS-232 from a config entry."""
     port = entry.data[CONF_DEVICE]
-    receiver = PioneerReceiver(port)
+    model = MODELS[entry.data[CONF_MODEL]]
+    receiver = PioneerReceiver(port, model=model)
 
     try:
         # Connect only — do not query here. Any serial traffic wakes this

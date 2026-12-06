@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+- Add model selection to configflow
+- Add support for VSX-1018AH models
+
 ## 0.4.1
 - Fix HA restart still powering the receiver on. Restoring last power state
   no longer runs a full status refresh when HA thought the unit was on —

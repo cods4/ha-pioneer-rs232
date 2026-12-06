@@ -1,4 +1,4 @@
-# Pioneer VSX-92TXH RS-232 control
+# Pioneer RS-232 control
 
 <p align="center">
   <img src="images/icon.png" width="160" alt="Pioneer RS-232 integration icon">
@@ -12,7 +12,13 @@
 </p>
 
 A Home Assistant integration (and a standalone test CLI) for controlling a
-Pioneer VSX-92TXH receiver over its RS-232 serial port.
+supported Pioneer receiver over its RS-232 serial port.
+
+Currently support Pioneer receiver models
+
+- VSX-92TXH 
+- VSX-1018AH-K (EU) / VSX-1018AH-S (EU)
+
 
 All of the serial protocol logic lives in one reusable async library
 (`pioneer_avr`). The Home Assistant integration and the `cli.py` test tool are
@@ -27,7 +33,7 @@ custom_components/pioneer_rs232/        Home Assistant integration
 │   ├── const.py                        enums, volume/tone conversions
 │   ├── modes.py                        listening-mode tables (generated from CSV)
 │   ├── protocol.py                     command builders + reply parser
-│   ├── models.py                       VSX-92TXH capabilities
+│   ├── models.py                       Defined capabilities per receiver model
 │   └── receiver.py                     PioneerReceiver + zone players
 ├── __init__.py                         config-entry setup
 ├── media_player.py                     main + zone 2 + zone 3 entities

@@ -1,4 +1,4 @@
-"""Pioneer VSX-92TXH RS-232 control library.
+"""Pioneer RS-232 control library.
 
 A small async driver that speaks the Pioneer serial protocol and exposes a
 push-based state model. Used both by the Home Assistant integration and by the
@@ -15,7 +15,7 @@ from .const import (
     INPUT_SOURCE_SLUGS,
     SLUG_TO_INPUT,
 )
-from .models import MODELS, VSX_92TXH, ReceiverModel
+from .models import MODELS, VSX_92TXH, VSX_1018AH_EU, ReceiverModel
 from .modes import LISTENING_MODE_NAMES, SET_LISTENING_MODES
 from .receiver import (
     MainPlayer,
@@ -40,6 +40,7 @@ __all__ = [
     "SLUG_TO_INPUT",
     "VOLUME_DB_RANGE",
     "VSX_92TXH",
+    "VSX_1018AH_EU",
     "InputSource",
     "ZonePlayer",
 ]

@@ -48,4 +48,60 @@ VSX_92TXH = ReceiverModel(
     ],
 )
 
-MODELS: dict[str, ReceiverModel] = {VSX_92TXH.key: VSX_92TXH}
+VSX_1018AH_EU = ReceiverModel(
+    key="vsx_1018ah_eu",
+    name="VSX-1018AH-K (EU) / VSX-1018AH-S (EU)",
+    input_sources=[
+        InputSource.CD,
+        InputSource.TUNER,
+        InputSource.CDR,
+        InputSource.DVD,
+        InputSource.TV,
+        InputSource.VIDEO_1,
+        InputSource.MULTI_CH,
+        InputSource.VIDEO_2,
+        InputSource.DVR_1,
+        InputSource.DVR_2,
+        InputSource.IPOD,
+        InputSource.HDMI_1,
+        InputSource.BDP,
+    ],
+    has_zone_3 = False
+)
+
+OTHER = ReceiverModel(
+    key="other",
+    name="Other Pioneer AVR",
+    input_sources=[
+        InputSource.PHONO,
+        InputSource.CD,
+        InputSource.TUNER,
+        InputSource.CDR,
+        InputSource.DVD,
+        InputSource.TV,
+        InputSource.VIDEO_1,
+        InputSource.MULTI_CH,
+        InputSource.VIDEO_2,
+        InputSource.DVR_1,
+        InputSource.DVR_2,
+        InputSource.IPOD,
+        InputSource.XM,
+        InputSource.HDMI_1,
+        InputSource.HDMI_2,
+        InputSource.HDMI_3,
+    ],
+)
+
+#: All known receiver models, for iteration.
+ALL_MODELS: tuple[ReceiverModel, ...] = (
+    VSX_92TXH,
+    VSX_1018AH_EU,
+    OTHER,
+)
+
+
+MODELS: dict[str, ReceiverModel] = {
+    VSX_92TXH.key: VSX_92TXH,
+    VSX_1018AH_EU.key: VSX_1018AH_EU,
+    OTHER.key: OTHER
+}

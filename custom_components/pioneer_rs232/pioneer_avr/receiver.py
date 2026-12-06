@@ -80,7 +80,7 @@ class PioneerReceiver:
     def __init__(
         self,
         port: str,
-        model: ReceiverModel = VSX_92TXH,
+        model: ReceiverModel | None = None,
         baud: int = DEFAULT_BAUD,
     ) -> None:
         """Initialise the driver. Call :meth:`connect` to open the port."""
