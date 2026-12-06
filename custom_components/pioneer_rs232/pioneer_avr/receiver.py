@@ -26,7 +26,7 @@ from .const import (
     tone_code_to_db,
     tone_db_to_code,
 )
-from .models import VSX_92TXH, ReceiverModel
+from .models import ReceiverModel
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -80,7 +80,7 @@ class PioneerReceiver:
     def __init__(
         self,
         port: str,
-        model: ReceiverModel = VSX_92TXH,
+        model: ReceiverModel | None = None,
         baud: int = DEFAULT_BAUD,
     ) -> None:
         """Initialise the driver. Call :meth:`connect` to open the port."""

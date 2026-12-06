@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import CONF_DEVICE, Platform
+from homeassistant.const import CONF_DEVICE, CONF_MODEL, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
 
-from .const import LOGGER, PioneerConfigEntry
-from .pioneer_avr import PioneerReceiver, ReceiverState
+from .const import DOMAIN, LOGGER, PioneerConfigEntry
+from .pioneer_avr import MODELS, PioneerReceiver, ReceiverState
 
 PLATFORMS = [
     Platform.MEDIA_PLAYER,
@@ -22,7 +22,8 @@ PLATFORMS = [
 async def async_setup_entry(hass: HomeAssistant, entry: PioneerConfigEntry) -> bool:
     """Set up Pioneer RS-232 from a config entry."""
     port = entry.data[CONF_DEVICE]
-    receiver = PioneerReceiver(port)
+    model = MODELS[entry.data[CONF_MODEL]]
+    receiver = PioneerReceiver(port, model=model)
 
     try:
         # Connect only — do not query here. Any serial traffic wakes this
@@ -33,7 +34,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: PioneerConfigEntry) -> b
         LOGGER.error("Error connecting to Pioneer receiver at %s: %s", port, err)
         if receiver.connected:
             await receiver.disconnect()
-        raise ConfigEntryNotReady from err
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN,
+            translation_key="cannot_connect",
+            # An ESPHome proxy URL can carry the API key in its query string
+            translation_placeholders={"port": port.split("?", 1)[0]},
+        )
 
     entry.runtime_data = receiver
 

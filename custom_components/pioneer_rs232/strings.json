@@ -26,10 +26,12 @@
     "step": {
       "user": {
         "data": {
-          "device": "[%key:common::config_flow::data::port%]"
+          "device": "[%key:common::config_flow::data::port%]",
+          "model": "Receiver model"
         },
         "data_description": {
-          "device": "Serial port the receiver is connected to"
+          "device": "Serial port path to connect to",
+          "model": "Determines available features"
         }
       }
     }
